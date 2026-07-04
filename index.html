@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>clark - 个人名片</title>
+  <meta name="description" content="一个极简个人名片网页，可替换为你的个人介绍、服务标签和联系方式。">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f9fafb;
+      --ink: #111827;
+      --body: #4b5563;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #111827;
+      --accent-soft: #f3f4f6;
+      --shadow: 0 18px 45px rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(100%, 880px);
+      margin: 0 auto;
+      padding: 28px 18px 20px;
+      position: relative;
+    }
+
+    .hero {
+      display: grid;
+      gap: 24px;
+      align-items: center;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 32px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(2.25rem, 9vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .position {
+      margin-top: 16px;
+      max-width: 620px;
+      color: var(--body);
+      font-size: clamp(1.05rem, 3.6vw, 1.25rem);
+    }
+
+    .audience {
+      margin-top: 16px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: none;
+      transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+    }
+
+    .primary-button:hover,
+    .primary-button:focus-visible {
+      background: #374151;
+      transform: translateY(-1px);
+      box-shadow: none;
+      outline: none;
+    }
+
+    .profile-card {
+      display: grid;
+      gap: 16px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .avatar {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 1;
+      justify-self: center;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      background: var(--accent-soft);
+    }
+
+    .profile-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    section {
+      padding: 22px 0 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 1.12rem;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .proof-grid,
+    .contact-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .proof-item,
+    .contact-item {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .proof-item strong,
+    .contact-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .proof-item p,
+    .contact-item p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .proof-item {
+      background: #ffffff;
+    }
+
+    .contact-item a {
+      display: inline-block;
+      overflow-wrap: anywhere;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 24px 0 4px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (min-width: 720px) {
+      .page {
+        padding: 42px 28px 26px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+        padding: 34px;
+      }
+
+      .proof-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-label="个人名片">
+      <div>
+        <!-- 替换为你的目标受众，例如：面向早期创业者 / 出海团队 / 独立创作者 -->
+        <span class="eyebrow">服务目标受众：出海团队与独立创作者</span>
+
+        <!-- 替换为姓名 -->
+        <h1>clark</h1>
+
+        <!-- 替换为你的一句话定位 -->
+        <p class="position">为企业提供 agent 定制服务。</p>
+
+        <!-- 替换为更具体的受众说明 -->
+        <p class="audience">适合正在寻找个人网站、产品原型、内容表达或增长落地支持的人。</p>
+
+        <div class="tag-row" aria-label="服务标签">
+          <span class="tag-pill">Agent 定制</span>
+          <span class="tag-pill">企业流程自动化</span>
+          <span class="tag-pill">AI 工具落地</span>
+        </div>
+
+        <div class="actions">
+          <!-- 替换 href 和按钮文字。mailto、tel、微信二维码链接或预约链接都可以。 -->
+          <a class="primary-button" href="tel:12345678910">立即联系</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="头像">
+        <!-- 将 src 替换为你的头像路径，例如：avatar.jpg -->
+        <img
+          class="avatar"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23f3f4f6'/%3E%3Ccircle cx='200' cy='155' r='68' fill='%23111827' opacity='.9'/%3E%3Cpath d='M92 338c20-72 72-112 108-112s88 40 108 112' fill='%234b5563' opacity='.9'/%3E%3Ctext x='200' y='372' text-anchor='middle' font-family='Arial, sans-serif' font-size='24' fill='%236b7280'%3E替换头像%3C/text%3E%3C/svg%3E"
+          alt="clark 的头像"
+        >
+        <p class="profile-note">把这里替换成 clark 的头像和一句简短说明。</p>
+      </aside>
+    </section>
+
+    <section aria-labelledby="proof-title">
+      <div class="section-head">
+        <h2 id="proof-title">可信证明</h2>
+        <p class="section-note">保留 2 条最有说服力的信息</p>
+      </div>
+      <div class="proof-grid">
+        <article class="proof-item">
+          <strong>可信证明 1</strong>
+          <p>例如：服务过 20+ 个项目，覆盖品牌站、SaaS 工具和内容产品。</p>
+        </article>
+        <article class="proof-item">
+          <strong>可信证明 2</strong>
+          <p>例如：作品被客户用于融资演示、获客页面或核心业务流程。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="contact-title">
+      <div class="section-head">
+        <h2 id="contact-title">联系方式</h2>
+        <p class="section-note">按钮和链接均可点击</p>
+      </div>
+      <div class="contact-grid">
+        <article class="contact-item">
+          <strong>邮箱</strong>
+          <p><a href="mailto:clark@xxx.xx">clark@xxx.xx</a></p>
+        </article>
+        <article class="contact-item">
+          <strong>电话</strong>
+          <p><a href="tel:12345678910">12345678910</a></p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 clark</span>
+      <span>保持简洁，专注连接。</span>
+    </footer>
+  </main>
+</body>
+</html>
